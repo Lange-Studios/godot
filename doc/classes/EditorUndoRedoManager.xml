@@ -147,6 +147,13 @@
 				Redoes the next action of the history [param id] (see [method get_object_history_id]), keeping the editor's records of it (its saved version) in step. Returns [code]false[/code] if there is nothing to redo.
 			</description>
 		</method>
+		<method name="set_history_as_saved">
+			<return type="void" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Marks the history [param id] (see [method get_object_history_id]) as saved at its current version, as saving its scene does: its scene shows no unsaved changes until the next action. Emits no [signal history_changed]: emit it to refresh the editor's title and tabs.
+			</description>
+		</method>
 		<method name="undo">
 			<return type="bool" />
 			<description>

@@ -192,6 +192,9 @@ public:
 	TypedArray<Node> get_open_scene_roots() const;
 	Node *get_edited_scene_root() const;
 
+	int get_current_scene_index() const;
+	void set_current_scene_index(int p_idx);
+
 	void add_root_node(Node *p_node);
 
 	Error save_scene();
