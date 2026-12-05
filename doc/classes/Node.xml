@@ -589,6 +589,12 @@
 				[/codeblock]
 			</description>
 		</method>
+		<method name="get_unique_scene_id" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the id that identifies this node within its scene when the scene is packed into a [PackedScene], or [code]0[/code] if none is assigned yet. Packing gives every node without one a new random id.
+			</description>
+		</method>
 		<method name="get_viewport" qualifiers="const">
 			<return type="Viewport" />
 			<description>
@@ -1030,6 +1036,13 @@
 			<description>
 				Makes this node inherit the translation domain from its parent node. If this node has no parent, the main translation domain will be used.
 				This is the default behavior for all nodes. Calling [method Object.set_translation_domain] disables this behavior.
+			</description>
+		</method>
+		<method name="set_unique_scene_id">
+			<return type="void" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Sets the id returned by [method get_unique_scene_id]. [code]0[/code] means no id: the next pack assigns a new one.
 			</description>
 		</method>
 		<method name="update_configuration_warnings">

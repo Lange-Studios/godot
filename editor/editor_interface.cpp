@@ -812,6 +812,16 @@ TypedArray<Node> EditorInterface::get_open_scene_roots() const {
 	return ret;
 }
 
+int EditorInterface::get_current_scene_index() const {
+	return EditorNode::get_editor_data().get_edited_scene();
+}
+
+void EditorInterface::set_current_scene_index(int p_idx) {
+	ERR_FAIL_INDEX(p_idx, EditorNode::get_editor_data().get_edited_scene_count());
+	// The same path as a click on the scene tab: the tab bar emits `tab_changed`, which switches the scene.
+	EditorSceneTabs::get_singleton()->set_current_tab(p_idx);
+}
+
 Error EditorInterface::save_scene() {
 	if (!get_edited_scene_root()) {
 		return ERR_CANT_CREATE;
@@ -989,6 +999,8 @@ void EditorInterface::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_unsaved_scenes"), &EditorInterface::get_unsaved_scenes);
 	ClassDB::bind_method(D_METHOD("get_open_scene_roots"), &EditorInterface::get_open_scene_roots);
 	ClassDB::bind_method(D_METHOD("get_edited_scene_root"), &EditorInterface::get_edited_scene_root);
+	ClassDB::bind_method(D_METHOD("get_current_scene_index"), &EditorInterface::get_current_scene_index);
+	ClassDB::bind_method(D_METHOD("set_current_scene_index", "index"), &EditorInterface::set_current_scene_index);
 
 	ClassDB::bind_method(D_METHOD("add_root_node", "node"), &EditorInterface::add_root_node);
 

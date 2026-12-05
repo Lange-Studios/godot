@@ -579,6 +579,7 @@ void EditorUndoRedoManager::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("undo_history", "id"), &EditorUndoRedoManager::undo_history);
 	ClassDB::bind_method(D_METHOD("redo"), &EditorUndoRedoManager::redo);
 	ClassDB::bind_method(D_METHOD("redo_history", "id"), &EditorUndoRedoManager::redo_history);
+	ClassDB::bind_method(D_METHOD("set_history_as_saved", "id"), &EditorUndoRedoManager::set_history_as_saved);
 
 	ADD_SIGNAL(MethodInfo("history_changed"));
 	ADD_SIGNAL(MethodInfo("version_changed"));

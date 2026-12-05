@@ -104,6 +104,12 @@
 				Returns the current path being viewed in the [FileSystemDock].
 			</description>
 		</method>
+		<method name="get_current_scene_index" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the index of the edited scene (the current scene tab), in the order of [method get_open_scenes].
+			</description>
+		</method>
 		<method name="get_dock_by_name">
 			<return type="EditorDock" />
 			<param index="0" name="name" type="String" />
@@ -526,6 +532,13 @@
 				Selects and activates the specified feature profile with the given [param profile_name]. Set [param profile_name] to an empty string to reset to the default feature profile.
 				A feature profile can be created programmatically using the [EditorFeatureProfile] class.
 				[b]Note:[/b] The feature profile that gets activated must be located in the [code]feature_profiles[/code] directory, as a file with the [code].profile[/code] extension. If a profile could not be found, an error occurs. The editor configuration folder can be found by using [method EditorPaths.get_config_dir].
+			</description>
+		</method>
+		<method name="set_current_scene_index">
+			<return type="void" />
+			<param index="0" name="index" type="int" />
+			<description>
+				Switches the editor to the open scene at [param index], in the order of [method get_open_scenes], as clicking its scene tab does. Does nothing when it's already the current scene.
 			</description>
 		</method>
 		<method name="set_main_screen_editor" deprecated="Use [method get_dock_by_name] with [method EditorDock.make_visible] instead.">
