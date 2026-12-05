@@ -317,6 +317,9 @@ bool EditorUndoRedoManager::undo() {
 bool EditorUndoRedoManager::undo_history(int p_id) {
 	ERR_FAIL_COND_V(p_id == INVALID_HISTORY, false);
 	History &history = get_or_create_history(p_id);
+	if (history.undo_stack.is_empty()) {
+		return false;
+	}
 
 	Action action = history.undo_stack.back()->get();
 	history.undo_stack.pop_back();
@@ -370,6 +373,9 @@ bool EditorUndoRedoManager::redo() {
 bool EditorUndoRedoManager::redo_history(int p_id) {
 	ERR_FAIL_COND_V(p_id == INVALID_HISTORY, false);
 	History &history = get_or_create_history(p_id);
+	if (history.redo_stack.is_empty()) {
+		return false;
+	}
 
 	Action action = history.redo_stack.back()->get();
 	history.redo_stack.pop_back();
@@ -569,6 +575,10 @@ void EditorUndoRedoManager::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_object_history_id", "object"), &EditorUndoRedoManager::get_history_id_for_object);
 	ClassDB::bind_method(D_METHOD("get_history_undo_redo", "id"), &EditorUndoRedoManager::get_history_undo_redo);
 	ClassDB::bind_method(D_METHOD("clear_history", "id", "increase_version"), &EditorUndoRedoManager::clear_history, DEFVAL(INVALID_HISTORY), DEFVAL(true));
+	ClassDB::bind_method(D_METHOD("undo"), &EditorUndoRedoManager::undo);
+	ClassDB::bind_method(D_METHOD("undo_history", "id"), &EditorUndoRedoManager::undo_history);
+	ClassDB::bind_method(D_METHOD("redo"), &EditorUndoRedoManager::redo);
+	ClassDB::bind_method(D_METHOD("redo_history", "id"), &EditorUndoRedoManager::redo_history);
 
 	ADD_SIGNAL(MethodInfo("history_changed"));
 	ADD_SIGNAL(MethodInfo("version_changed"));
