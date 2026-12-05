@@ -17,6 +17,7 @@
 			<param index="0" name="param" type="StringName" />
 			<description>
 				Returns the current value set for this material of a uniform in the shader.
+				[b]Note:[/b] Returns [code]null[/code] if the uniform was never set on this material (it then uses the shader's default value). Uniforms that were never set are not saved with the material.
 			</description>
 		</method>
 		<method name="set_shader_parameter">

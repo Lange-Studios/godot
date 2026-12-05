@@ -238,8 +238,13 @@ bool ShaderMaterial::_get(const StringName &p_name, Variant &r_ret) const {
 	if (shader.is_valid()) {
 		const StringName *sn = remap_cache.getptr(p_name);
 		if (sn) {
-			// Only return a parameter if it was previously set.
-			r_ret = get_shader_parameter(*sn);
+			const Variant *cached = param_cache.getptr(*sn);
+			if (cached) {
+				r_ret = *cached;
+			} else {
+				// Never set: report the shader's default, which is what the material renders with.
+				r_ret = RenderingServer::get_singleton()->shader_get_parameter_default(shader->get_rid(), *sn);
+			}
 			return true;
 		}
 	}
@@ -342,10 +347,18 @@ void ShaderMaterial::_get_property_list(List<PropertyInfo> *p_list) const {
 			PropertyInfo info = pi;
 			info.name = "shader_parameter/" + info.name;
 			if (!is_uniform_cached || !is_uniform_type_compatible) {
-				// Property has never been edited or its type changed, retrieve with default value.
-				Variant default_value = RenderingServer::get_singleton()->shader_get_parameter_default(shader->get_rid(), pi.name);
-				param_cache.insert(pi.name, default_value);
+				// Property has never been edited or its type changed: drop any stale value so the shader's default applies.
+				// The default isn't cached, so it isn't saved as if it had been set.
+				if (is_uniform_cached) {
+					param_cache.erase(pi.name);
+					RID material_rid = _get_material();
+					if (material_rid.is_valid()) {
+						RS::get_singleton()->material_set_param(material_rid, pi.name, Variant());
+					}
+				}
 				remap_cache.insert(info.name, pi.name);
+				// Still shown in the inspector (with the default, see `_get()`), but not saved.
+				info.usage &= ~PROPERTY_USAGE_STORAGE;
 			}
 			groups[last_group].push_back(info);
 		}
